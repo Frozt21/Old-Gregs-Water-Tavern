@@ -1,0 +1,45 @@
+* { box-sizing: border-box; }
+body, html { margin: 0; padding: 0; background: #010103; color: #e0f8ff; font-family: "Press Start 2P", monospace; overflow: hidden; width: 100vw; height: 100vh; }
+
+.crt::after {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.12) 0px, rgba(0,0,0,0.12) 2px, transparent 2px, transparent 4px);
+    pointer-events: none; z-index: 9999;
+}
+.hidden { display: none !important; }
+
+#titleScreen, #customScreen, #shopScreen, #choiceOverlay {
+    position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; z-index: 100; background: rgba(0,0,0,0.85);
+}
+.title-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, #15002b 0%, #000000 90%); }
+.title-overlay { relative; text-align: center; z-index: 105; }
+.game-title { font-size: 3.5vw; margin: 0; color: #ff0055; text-shadow: 0 6px #5500aa; letter-spacing: 2px; }
+.subtitle { font-size: 1vw; color: #00ffcc; letter-spacing: 4px; margin-top: 10px; }
+.press-start { margin-top: 6vh; font-size: 0.9vw; animation: blink 1.2s infinite steps(2); color: #88ccff; }
+@keyframes blink { 0% { opacity: 0; } 100% { opacity: 1; } }
+
+.menu-box, .shop-box, .choice-box {
+    background: #04060e; border: 4px solid #ff0055; padding: 30px; text-align: center; width: 520px; box-shadow: 0 0 25px rgba(255, 0, 85, 0.3);
+}
+.shop-box { border-color: #00ffcc; box-shadow: 0 0 25px rgba(0, 255, 204, 0.3); }
+.choice-box { border-color: #ffcc00; width: 600px; }
+
+.custom-row, .shop-item-row { display: flex; justify-content: space-between; align-items: center; margin: 15px 0; font-size: 10px; }
+.menu-btn { font-family: "Press Start 2P", monospace; background: #070b19; color: #fff; border: 2px solid #0055ff; padding: 8px 12px; cursor: pointer; font-size: 9px; }
+.menu-btn:hover, .active-btn { background: #ff0055; color: #fff; border-color: #fff; }
+.shop-box .menu-btn:hover { background: #00ffcc; color: #000; }
+
+#gameContainer { position: absolute; width: 100vw; height: 100vh; left: 0; top: 0; }
+canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+
+#hud, #quest, #controls, #dialogue { position: absolute; background: rgba(2, 3, 8, 0.92); border: 3px solid #ff0055; padding: 12px; font-size: 10px; pointer-events: none; }
+#hud { top: 20px; left: 20px; line-height: 1.8; width: 280px; border-color: #00ffcc; }
+#quest { top: 20px; right: 20px; width: 320px; line-height: 1.5; }
+#quest h2 { margin: 0 0 6px 0; font-size: 10px; color: #00ffcc; }
+#controls { bottom: 20px; left: 50%; transform: translateX(-50%); color: #ffcc00; border-color: #ffcc00; width: auto; text-align: center; }
+#dialogue { bottom: 90px; left: 5%; width: 90%; min-height: 80px; font-size: 12px; line-height: 1.6; background: #020205; border-color: #fff; }
+
+.choice-btn-container { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+#snesWipe { position: absolute; inset: 0; background: #000; transform: translateX(-100%); z-index: 200; }
+#snesWipe.active { animation: wipe 0.4s forwards steps(5); }
+@keyframes wipe { to { transform: translateX(100%); } }

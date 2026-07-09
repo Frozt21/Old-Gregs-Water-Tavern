@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aqualis Chronicles: Core Bound</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="crt">
+
+    <div id="titleScreen">
+        <div class="title-bg"></div>
+        <div class="title-overlay">
+            <h1 class="game-title">AQUALIS CHRONICLES</h1>
+            <p class="subtitle">Fate Paths & Endless Abyss</p>
+            <p class="press-start">PRESS ENTER TO CHOOSE YOUR FATE</p>
+        </div>
+        <div id="snesWipe"></div>
+    </div>
+
+    <div id="customScreen" class="hidden">
+        <div class="menu-box">
+            <h2>HERO ORIGIN ARCHETYPE</h2>
+            <hr>
+            <div class="custom-row">
+                <span>Origin Path:</span>
+                <button id="btnOrigin" class="menu-btn">Vanguard Rebel</button>
+            </div>
+            <div class="custom-row">
+                <span>Tunic Matrix:</span>
+                <button id="btnColor" class="menu-btn">Neon Plasma</button>
+            </div>
+            <div class="custom-row">
+                <span>Hair Variant:</span>
+                <button id="btnHair" class="menu-btn">Super Gold</button>
+            </div>
+            <hr>
+            <p id="originDesc" style="font-size: 9px; color: #88ccff; line-height: 1.4;">Rebel: Starts with higher ATK. Accesses the hidden Outer Wilds branch.</p>
+            <button id="btnStartGame" class="menu-btn active-btn">AWAKEN SOUL</button>
+        </div>
+    </div>
+
+    <div id="gameContainer" class="hidden">
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="hud">
+            <div>HP: <span id="hpValue">100</span>/<span id="maxHpValue">100</span></div>
+            <div>ARMOR: +<span id="armValue">0</span> DR</div>
+            <div>ATK: <span id="atkValue">8</span></div>
+            <div>GOLD: <span id="goldValue">0</span>g</div>
+            <div>WEAPON: <span id="weaponName">Rusty Blade</span></div>
+            <div>ROOM: <span id="mapName">Sector 1</span></div>
+        </div>
+
+        <div id="quest">
+            <h2 id="storyLineTitle">Chronicle Act I</h2>
+            <p id="questText">Speak to the survivors or strike out into the wilderness.</p>
+        </div>
+
+        <div id="shopScreen" class="hidden">
+            <div class="shop-box">
+                <h2>BLACK MARKET MONOLITH</h2>
+                <p>Your Gold: <span id="shopGold">0</span>g</p>
+                <hr>
+                <div id="shopItems"></div>
+                <hr>
+                <button id="btnCloseShop" class="menu-btn">EXIT TRADING</button>
+            </div>
+        </div>
+
+        <div id="choiceOverlay" class="hidden">
+            <div class="choice-box">
+                <p id="choicePrompt">The entity demands an offering...</p>
+                <div id="choiceOptions"></div>
+            </div>
+        </div>
+
+        <div id="dialogue" class="hidden"></div>
+
+        <div id="controls">
+            WASD: Run | SPACE: Attack | E: Interact/Shop | Performance Alters Your Story Route
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
